@@ -93,7 +93,7 @@ button.row:active,.row .main:active{opacity:.6}
 .row .main{flex:1;min-width:0;min-height:44px}
 .row .ic{width:38px;height:38px;border-radius:12px;background:var(--s2);display:grid;place-items:center;color:var(--ink2);flex:none}
 .row .ic svg{width:20px;height:20px}
-.row.off .main,.row.off .a{opacity:.5}
+.row.off .main>:not(.warn),.row.off .a{opacity:.55}
 .row.tot{min-height:52px;background:var(--s2)}
 .row.tot b{font-weight:650}
 .day{display:flex;justify-content:space-between;font-size:14px;color:var(--ink2);margin:24px 4px 8px}
@@ -142,6 +142,16 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .save{position:sticky;bottom:0;background:var(--s1);padding:12px 0 max(14px,var(--sb));margin-top:8px;z-index:1}
 .save .err{margin:0 0 10px}
 #shx:not(:empty){padding-bottom:var(--sb)}
+.save.up{bottom:-104px;background:var(--bg);padding:12px 0}
+.ck{width:44px;height:44px;margin:0 -8px 0 -4px;display:grid;place-items:center;flex:none}
+.ck svg{width:26px;height:26px;padding:3px;border-radius:9px;background:var(--s2);color:transparent}
+.ck[aria-checked=true] svg{background:var(--acc);color:var(--acc-ink);stroke-width:2.6}
+.main .warn{color:var(--warn)}
+.tip{background:var(--s1);border-radius:20px;padding:16px;margin-top:16px}
+.tip b{display:block;font-weight:600;overflow-wrap:anywhere}
+.two{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.x2{width:44px;height:44px;display:grid;place-items:center;color:var(--ink2);margin-inline-end:-10px;flex:none}
+.inp[type=search]::-webkit-search-cancel-button{display:none}
 .more{display:flex;align-items:center;gap:8px;min-height:48px;margin-top:14px;color:var(--acc);font-weight:550}
 .pace{display:flex;align-items:center;gap:7px;margin-top:14px;font-weight:550}
 .pace svg{width:20px;height:20px}
@@ -151,6 +161,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .amt input:focus{border-color:var(--acc)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;border-radius:14px;background:var(--s2);font-size:15px}
+.chip{max-width:100%;overflow-wrap:anywhere;text-align:start}
 .chip svg{width:18px;height:18px;color:var(--ink2)}
 .chip[aria-checked=true]{background:var(--acc);color:var(--acc-ink);font-weight:600}
 .chip[aria-checked=true] svg{color:inherit}
@@ -196,6 +207,8 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 <symbol id="c6" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.200"/><circle cx="12" cy="12" r="1.200"/><circle cx="18" cy="12" r="1.200"/></symbol>
 <symbol id="grow" viewBox="0 0 24 24"><path d="M4 17l5-5 4 3 7-8M15 7h5v5"/></symbol>
 <symbol id="face" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9v1M15 9v1M12 9v3.500h-1M9 15.500c1.800 1.300 4.200 1.300 6 0"/></symbol>
+<symbol id="find" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5"/></symbol>
+<symbol id="v" viewBox="0 0 24 24"><path d="M6 12.500l4 4 8-9"/></symbol>
 <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M8.500 12.300l2.500 2.500 4.500-5"/></symbol>
 <symbol id="warn" viewBox="0 0 24 24"><path d="M12 4.500l8.500 14.500h-17zM12 10v4M12 16.700v.1"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -210,11 +223,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   <section class="page" role="tabpanel" aria-label="סקירה"><div class="in" id="p0"></div></section>
   <section class="page" role="tabpanel" aria-label="הוצאות"><div class="in" id="p1"></div></section>
   <section class="page" role="tabpanel" aria-label="קבועות והשקעות"><div class="in" id="p2"></div></section>
-  <section class="page" role="tabpanel" aria-label="סריקת אשראי"><div class="in" id="p3">
-    <div class="head"><h1>סריקת אשראי</h1></div>
-    <div class="empty" style="padding-top:90px"><b>הסריקה עוד לא פעילה</b>בשלב הבא אפשר יהיה להעלות לכאן צילום מסך או קבלה.<br>בינתיים מוסיפים הוצאות ידנית.
-      <div style="margin-top:20px"><button class="pill" data-act="new"><svg class="i"><use href="#plus"/></svg>הוצאה חדשה</button></div></div>
-  </div></section>
+  <section class="page" role="tabpanel" aria-label="סריקת אשראי"><div class="in" id="p3"></div></section>
   <section class="page" role="tabpanel" aria-label="הגדרות"><div class="in" id="p4">
     <div class="head"><h1>הגדרות</h1></div>
     <h2>סנכרון עם Google Sheets</h2>
@@ -233,6 +242,13 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
       <div class="stack"><button class="btn q">שמירה</button></div>
       <p class="note" id="incnote"></p>
     </form>
+    <h2>יעד חודשי</h2>
+    <form class="card" id="fgoal" novalidate>
+      <label class="f"><span>לא להוציא יותר מ-</span><input class="inp" id="goal" inputmode="decimal" autocomplete="off" placeholder="בלי יעד"></label>
+      <p class="err" id="goalerr" role="alert"></p>
+      <div class="stack"><button class="btn q">שמירה</button></div>
+      <p class="note">היעד כולל הוצאות קבועות, ולא כולל השקעות. שדה ריק מבטל אותו.</p>
+    </form>
     <h2>קוד כניסה</h2>
     <form class="card" id="fpin" novalidate>
       <label class="f"><span>קוד חדש, 4 ספרות</span><input class="inp ltr" id="newpin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></label>
@@ -241,6 +257,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
       <p class="note" id="pinnote"></p>
       <div class="line"><span id="facel"><b style="font-weight:550">כניסה עם Face ID</b><br><span class="mut sm" id="facenote"></span></span><button type="button" class="switch" role="switch" id="faceon" aria-labelledby="facel" aria-describedby="facenote" data-act="face"></button></div>
     </form>
+    <div id="names"></div>
     <h2>גיבוי</h2>
     <div class="card"><div class="stack">
       <button class="btn q" data-act="export">שמירת קובץ גיבוי</button>
@@ -251,6 +268,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   </div></section>
 </main>
 
+<input type="file" id="shots" accept="image/*" multiple hidden aria-label="בחירת צילומי מסך">
 <button id="fab" data-act="new"><svg class="i"><use href="#plus"/></svg>הוצאה</button>
 <nav id="tabs"><div class="w" role="tablist"><div id="ind"></div></div></nav>
 <div id="toast" role="status" hidden></div>
@@ -267,7 +285,7 @@ const CATS=['אוכל ומסעדות','סופר ומצרכים','בילויים 
 const TABS=[['overview','סקירה'],['list','הוצאות'],['repeat','קבועות'],['scan','סריקה'],['gear','הגדרות']];
 const CYCLE_DAY=10, CELL_LIMIT=50000, LOCK_AFTER=2*60e3, FIRST='2000-01';
 const APP='money-tracker';
-const K={state:'mt.state',cfg:'mt.cfg',pin:'mt.pin',last:'mt.lastSync',limit:'mt.limit',fail:'mt.fail',face:'mt.face'};
+const K={state:'mt.state',cfg:'mt.cfg',pin:'mt.pin',last:'mt.lastSync',limit:'mt.limit',fail:'mt.fail',face:'mt.face',scan:'mt.scan',draft:'mt.draft',hide:'mt.hide'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon=n=>`<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
@@ -307,7 +325,7 @@ const cStart=k=>`${k}-${p2(CYCLE_DAY)}`;
 const cEnd=k=>addDays(cStart(addMonths(k,1)),-1);
 const cDiff=(a,b)=>{const[y,m]=parts(a),[Y,M]=parts(b);return (Y-y)*12+M-m};
 const dfmt=o=>new Intl.DateTimeFormat('he-IL',{timeZone:'UTC',...o});
-const dShort=dfmt({day:'numeric',month:'long'}),dLong=dfmt({weekday:'long',day:'numeric',month:'long'}),dYear=dfmt({day:'numeric',month:'long',year:'numeric'});
+const dDay=dfmt({day:'numeric',month:'numeric'}),dShort=dfmt({day:'numeric',month:'long'}),dLong=dfmt({weekday:'long',day:'numeric',month:'long'}),dYear=dfmt({day:'numeric',month:'long',year:'numeric'});
 const cName=k=>`${dShort.format(utc(cStart(k)))} – ${(parts(k)[0]===new Date().getFullYear()?dShort:dYear).format(utc(cEnd(k)))}`;
 const validDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(utc(s))&&new Date(utc(s)).toISOString().slice(0,10)===s;
 
@@ -315,16 +333,17 @@ const validDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(utc(s))&&new Date(utc(s
    items: קבועות (kind 'f') והשקעות (kind 'i'). הסכום נשמר לפי חודש התחלה, כך שעריכה לא משנה חודשים קודמים.
    u: זמן העדכון האחרון של כל רשומה, משמש למיזוג בין מכשירים.  del: מה נמחק ומתי. */
 /* הקובץ ציבורי, ולכן הוא מתחיל ריק. הסכומים מגיעים מהגיליון או מההגדרות */
-const defaults=()=>({income:{amounts:[[FIRST,0]],u:0},items:[],ex:[],del:{}});
+const defaults=()=>({income:{amounts:[[FIRST,0]],u:0},goal:{amounts:[[FIRST,0]],u:0},items:[],ex:[],rules:[],del:{}});
 const blank=inc=>inc.amounts.every(a=>!a[1]);
 const isNew=()=>blank(S.income)&&!S.items.length&&!S.ex.length;
 /* מבנה מקוצר לשמירה, כדי שייכנסו יותר הוצאות לתא אחד בגיליון */
 const byId=(a,b)=>a.id<b.id?-1:a.id>b.id?1:0;
 function pack(s){
   return {app:APP,v:1,
-    income:{a:s.income.amounts,u:s.income.u},
+    income:{a:s.income.amounts,u:s.income.u},...(s.goal.u&&{goal:{a:s.goal.amounts,u:s.goal.u}}),
     items:[...s.items].sort(byId).map(x=>({i:x.id,k:x.kind,m:x.name,s:x.start,...(x.end&&{e:x.end}),a:x.amounts,...(x.paused.length&&{p:[...x.paused].sort()}),u:x.u})),
-    ex:[...s.ex].sort(byId).map(x=>({i:x.id,d:x.date,m:x.merchant,a:x.amount,c:x.cat,...(x.refunds.length&&{r:x.refunds}),...(x.isOneOff&&{o:1}),...(x.inst>1&&{n:x.inst}),u:x.u})),
+    ex:[...s.ex].sort(byId).map(x=>({i:x.id,d:x.date,m:x.merchant,a:x.amount,c:x.cat,...(x.refunds.length&&{r:x.refunds}),...(x.isOneOff&&{o:1}),...(x.inst>1&&{n:x.inst}),...(x.wait>0&&{w:x.wait}),u:x.u})),
+    ...(s.rules.length&&{rules:[...s.rules].sort(byId).map(x=>({i:x.id,f:x.from,m:x.name,c:x.cat,u:x.u}))}),
     del:Object.fromEntries(Object.entries(s.del).sort((a,b)=>a[0]<b[0]?-1:1))};
 }
 /* קורא רק נתונים תקינים. רשומה פגומה עוצרת הכול, כדי שלא תימחק בשקט בסנכרון הבא */
@@ -337,9 +356,10 @@ function unpack(o){
   const arr=a=>Array.isArray(a)?a:bad();
   const ams=a=>arr(a).length?a.map(x=>[key(x[0]),num(x[1])]):bad();
   if(!o||o.app!==APP||o.v!==1||!o.income||typeof o.del!=='object'||!o.del)bad();
-  return {income:{amounts:ams(o.income.a),u:num(o.income.u)},
+  return {income:{amounts:ams(o.income.a),u:num(o.income.u)},goal:o.goal?{amounts:ams(o.goal.a),u:num(o.goal.u)}:defaults().goal,
     items:arr(o.items).map(x=>({id:idr(x.i),kind:x.k==='i'?'i':'f',name:str(x.m),start:key(x.s),end:x.e?key(x.e):'',amounts:ams(x.a),paused:arr(x.p||[]).map(key),u:num(x.u)})),
-    ex:arr(o.ex).map(x=>({id:idr(x.i),date:validDate(x.d)?x.d:bad(),merchant:str(x.m),amount:num(x.a),cat:CATS[x.c]?x.c:bad(),refunds:arr(x.r||[]).map(num),isOneOff:!!x.o,inst:x.n>1?Math.min(60,Math.floor(num(x.n))):1,u:num(x.u)})),
+    ex:arr(o.ex).map(x=>({id:idr(x.i),date:validDate(x.d)?x.d:bad(),merchant:str(x.m),amount:num(x.a),cat:CATS[x.c]?x.c:bad(),refunds:arr(x.r||[]).map(num),isOneOff:!!x.o,inst:x.n>1?Math.min(60,Math.floor(num(x.n))):1,wait:num(x.w||0),u:num(x.u)})),
+    rules:arr(o.rules||[]).map(x=>({id:idr(x.i),from:str(x.f),name:str(x.m),cat:CATS[x.c]?x.c:bad(),u:num(x.u)})),
     del:Object.fromEntries(Object.entries(o.del).map(([i,t])=>[idr(i),num(t)]))};
 }
 /* לכל רשומה הגרסה המאוחרת קובעת, ומחיקה מאוחרת גוברת על עריכה מוקדמת */
@@ -348,12 +368,12 @@ function merge(a,b){
   for(const[i,t]of Object.entries(b.del))del[i]=Math.max(t,del[i]||0);
   const mix=(x,y)=>{const m=new Map(x.map(r=>[r.id,r]));for(const r of y){const q=m.get(r.id);if(!q||r.u>q.u)m.set(r.id,r)}
     return [...m.values()].filter(r=>{if(!(r.id in del))return true;if(del[r.id]>=r.u)return false;delete del[r.id];return true})};
-  const items=mix(a.items,b.items),ex=mix(a.ex,b.ex);
+  const items=mix(a.items,b.items),ex=mix(a.ex,b.ex),rules=mix(a.rules,b.rules);
   const old=Date.now()-365*864e5;
   for(const i in del)if(del[i]<old&&!/^[fi]\d$/.test(i))delete del[i];
   /* הכנסה ריקה אף פעם לא גוברת על הכנסה שכבר הוזנה */
   const inc=blank(a.income)?b.income:blank(b.income)||a.income.u>=b.income.u?a.income:b.income;
-  return {income:inc,items,ex,del};
+  return {income:inc,goal:b.goal.u>a.goal.u?b.goal:a.goal,items,ex,rules,del};
 }
 const wire=s=>JSON.stringify(pack(s));
 
@@ -378,7 +398,9 @@ function share(x,k){
 }
 function calc(k){
   const sum=kind=>S.items.filter(x=>x.kind===kind&&alive(x,k)&&!x.paused.includes(k)).reduce((s,x)=>s+ag(at(x.amounts,k)),0);
-  const income=ag(at(S.income.amounts,k)),fixed=sum('f'),invest=sum('i'),flex=income-fixed-invest;
+  const income=ag(at(S.income.amounts,k)),fixed=sum('f'),invest=sum('i'),avail=income-fixed-invest;
+  /* היעד כולל קבועות ולא השקעות. אם נשאר בפועל פחות מהיעד, הסכום הנמוך קובע */
+  const goal=ag(at(S.goal.amounts,k)),flex=goal?Math.min(avail,goal-fixed):avail;
   const rows=S.ex.map(x=>share(x,k)).filter(Boolean);
   const reg=rows.filter(r=>!r.x.isOneOff),one=rows.filter(r=>r.x.isOneOff),tot=l=>l.reduce((s,r)=>s+r.a,0);
   const regular=tot(reg),oneoff=tot(one),start=cStart(k),end=cEnd(k),days=dayDiff(start,end)+1,t=today();
@@ -388,19 +410,20 @@ function calc(k){
   for(let i=0;i<days;i+=7){const f=addDays(start,i),l=addDays(start,Math.min(i+6,days-1));
     weeks.push({f,l,cur:t>=f&&t<=l,fut:f>t,a:tot(reg.filter(r=>r.x.date>=f&&r.x.date<=l))})}
   const cats=CATS.map((n,c)=>({c,n,a:tot(rows.filter(r=>r.x.cat===c))})).filter(c=>c.a>0).sort((a,b)=>b.a-a.a);
-  return {k,income,fixed,invest,flex,rows,regular,oneoff,spent:regular+oneoff,remain:flex-regular-oneoff,start,end,days,passed,left,when,weeks,cats,
+  return {k,income,fixed,invest,avail,goal,flex,total:fixed+regular+oneoff,
+    proj:when||passed<5||!regular?0:Math.round(fixed+oneoff+regular/passed*days),rows,regular,oneoff,spent:regular+oneoff,remain:flex-regular-oneoff,start,end,days,passed,left,when,weeks,cats,
     avg:regular/Math.max(1,passed/7)};
 }
 
 /* ---------- תצוגה ---------- */
-let cyc=cycleOf(today()),filter=null,tab=0;
+let cyc=cycleOf(today()),filter=null,tab=0,query=null;
 const cycNav=()=>{const now=cycleOf(today());return `<div class="cyc">
   <button data-act="cyc" data-n="-1" id="${'cp'}@" aria-label="חודש קודם">${icon('prev')}</button>
   <button class="lbl" data-act="cyc0" ${cyc===now?'':'aria-label="חזרה לחודש הנוכחי"'}>${cName(cyc)}</button>
   <button data-act="cyc" data-n="1" id="${'cn'}@" aria-label="חודש הבא">${icon('next')}</button></div>`};
 function render(){
   const f=document.activeElement&&document.activeElement.id,c=calc(cyc);
-  drawOverview(c);drawExpenses(c);drawFixed(c);drawSettings();
+  drawOverview(c);drawExpenses(c);drawFixed(c);drawScan();drawSettings();
   [0,1,2].forEach(i=>$('#p'+i).querySelectorAll('[id$="@"]').forEach(e=>e.id=e.id.replace('@',i)));
   if(f&&document.activeElement===document.body){const e=document.getElementById(f);e&&e.focus({preventScroll:true})}
 }
@@ -423,38 +446,118 @@ function drawOverview(c){
     c.left===1?'היום האחרון של החודש':`בערך ${round(c.remain/c.left)} ליום, ל-${c.left} הימים שנשארו`;
   /* הקצב: כמה מההוצאה השוטפת היה צפוי עד היום. ביומיים הראשונים אין מספיק נתונים */
   const gap=c.regular-Math.max(0,c.flex-c.oneoff)*c.passed/c.days,slow=gap<=Math.max(5000,c.regular*.05);
-  const pace=over?`<span class="pace bad">${icon('warn')}מעל התקציב</span>`:c.when||c.passed<3||!c.regular?'':slow?`<span class="pace">${icon('ok')}בקצב של התקציב</span>`:`<span class="pace warn">${icon('warn')}${round(gap)} מעל הקצב</span>`;
+  const cap=c.flex+c.fixed,word=c.goal&&cap===c.goal?'היעד':'התקציב',end=c.proj-cap,near=Math.abs(end)<=cap*.02;
+  const pace=!over&&c.proj?`<span class="pace ${end>0&&!near?'warn':''}">${icon(end>0&&!near?'warn':'ok')}<span>בקצב הזה החודש ייסגר על ${round(c.proj)}, ${near?`בערך לפי ${word}`:`${round(Math.abs(end))} ${end>0?'מעל':'מתחת'} ל${word.slice(1)}`}</span></span>`:over?`<span class="pace bad">${icon('warn')}מעל התקציב</span>`:c.when||c.passed<3||!c.regular?'':slow?`<span class="pace">${icon('ok')}בקצב של התקציב</span>`:`<span class="pace warn">${icon('warn')}${round(gap)} מעל הקצב</span>`;
   const max=Math.max(...c.weeks.map(w=>w.a),1),cm=c.cats.length?c.cats[0].a:1;
   const d=s=>+s.slice(8);
-  $('#p0').innerHTML=`<div class="head"><h1>סקירה</h1><button class="sync" data-act="go" data-n="4">${syncChip()}</button></div>${cycNav()}
+  /* שורה שקטה אחת: או תזכורת שלא נרשם כלום כמה ימים, או השוואה לאותו יום בחודש הקודם */
+  let quiet='';
+  if(!c.when){
+    const last=S.ex.reduce((m,x)=>x.date>m?x.date:m,''),gap=last?dayDiff(last,today()):0,p=calc(addMonths(c.k,-1)),pr=p.rows.filter(r=>!r.x.isOneOff);
+    if(gap>=4)quiet=`<button class="more" data-act="new">${icon('plus')}לא נרשמו הוצאות כבר ${gap} ימים</button>`;
+    else if(c.passed>=3&&pr.some(r=>r.x.date<=addDays(p.start,6))){
+      const to=addDays(p.start,c.passed-1),d=c.regular-pr.filter(r=>r.x.date<=to).reduce((s,r)=>s+r.a,0);
+      quiet=`<p class="note" id="cmp">${Math.abs(d)<1000?'כמעט כמו':`${round(Math.abs(d))} ${d>0?'יותר':'פחות'} מאשר`} באותו יום בחודש הקודם, בלי חד-פעמיות.</p>`;
+    }
+  }
+  $('#p0').innerHTML=`<div class="head"><h1>סקירה</h1><button class="sync" data-act="go" data-n="4">${syncChip()}</button></div>${cycNav()}${sumCard(c)}
   <div class="hero"><span class="mut">${label}</span><strong class="big ${over?'bad':''}">${round(Math.abs(c.remain))}</strong><span class="mut">${line}</span>${pace}
     <div class="meter ${over?'over':''}"><div class="track"><i style="width:${pc(c.regular)}"></i>${c.oneoff?`<i class="o" style="width:${pc(c.oneoff)}"></i>`:''}</div>
     ${c.when?'':`<div class="now" style="right:calc(${(c.passed/c.days*100).toFixed(1)}% - 1px)"></div>`}</div>
-    <div class="keys">${over?'':`<span><i class="sw"></i>שוטף ${money(c.regular)}</span>${c.oneoff?`<span><i class="sw o"></i>חד-פעמי ${money(c.oneoff)}</span>`:''}`}${c.when?'':'<span><i class="sw n"></i>היום בחודש</span>'}</div></div>
+    <div class="keys">${over?'':`<span><i class="sw"></i>שוטף ${money(c.regular)}</span>${c.oneoff?`<span><i class="sw o"></i>חד-פעמי ${money(c.oneoff)}</span>`:''}`}${c.when?'':'<span><i class="sw n"></i>היום בחודש</span>'}</div>${quiet}</div>
   ${c.when>0?'':`<div class="duo"><div><span class="mut sm">ממוצע שבועי</span><b>${round(c.avg)}</b></div>
     <div><span class="mut sm">${c.when?'תקציב לשבוע':'אפשר לשבוע מעכשיו'}</span><b>${c.when?round(c.flex/c.days*7):round(Math.max(0,c.left<7?c.remain:c.remain/c.left*7))}</b></div></div>
-  <h2>לפי שבועות</h2><div class="weeks">${c.weeks.map(w=>`<div class="wk ${w.a?'':'z'} ${w.cur?'cur':''}"><span class="v">${w.fut&&!w.a?'':round(w.a)}</span><i style="height:${(w.a/max*96).toFixed(1)}px"></i><span class="d m" dir="ltr">${d(w.f)}–${d(w.l)}</span></div>`).join('')}</div>
+  ${c.k===cycleOf(today())?tips(1):''}<h2>לפי שבועות</h2><div class="weeks">${c.weeks.map(w=>`<div class="wk ${w.a?'':'z'} ${w.cur?'cur':''}"><span class="v">${w.fut&&!w.a?'':round(w.a)}</span><i style="height:${(w.a/max*96).toFixed(1)}px"></i><span class="d m" dir="ltr">${d(w.f)}–${d(w.l)}</span></div>`).join('')}</div>
   <p class="note">בלי הוצאות חד-פעמיות.</p>`}
   <h2>לפי קטגוריות</h2>${c.cats.length?c.cats.map(x=>`<button class="cat" data-act="cat" data-n="${x.c}"><span class="r">${icon('c'+x.c)}<span class="n">${x.n}</span>${money(x.a)}</span><span class="b" style="display:block"><i style="width:${(x.a/cm*100).toFixed(1)}%"></i></span></button>`).join(''):'<p class="mut">עוד אין הוצאות בחודש הזה.</p>'}
   <h2>איך מתחלק החודש</h2><div class="group">
     <div class="row"><span class="t">הכנסה נטו</span>${money(c.income)}</div>
     <div class="row"><span class="t">הוצאות קבועות</span>${money(-c.fixed)}</div>
     <div class="row"><span class="t">השקעות</span>${money(-c.invest)}</div>
+    ${c.avail>c.flex?`<div class="row"><span class="t">נשמר בזכות היעד<br><span class="mut sm">יעד של ${money(c.goal)}, כולל קבועות</span></span>${money(c.flex-c.avail)}</div>`:''}
     <div class="row tot"><b class="t">תקציב שוטף</b><b>${money(c.flex)}</b></div></div>`;
+}
+/* ---------- סיכום חודשי וחיובים חוזרים ---------- */
+const hidden=()=>{try{return JSON.parse(ls.get(K.hide))||[]}catch{return []}};
+const hide=id=>{ls.set(K.hide,JSON.stringify([...hidden().filter(x=>x!==id),id].slice(-200)));render()};
+/* בשבוע הראשון של חודש חדש מוצג הסיכום של הקודם. בחודשים קודמים הוא זמין תמיד */
+function sumCard(c){
+  if(c.when<0)return c.rows.length?`<button class="pill" style="margin-top:12px" data-act="sum" data-k="${c.k}">סיכום החודש</button>`:'';
+  const k=addMonths(c.k,-1);
+  if(c.when)return '';
+  if(c.passed>7||hidden().includes('s'+k)||!calc(k).rows.length)return weekCard(c);
+  return `<div class="tip"><b>הסיכום של החודש הקודם מוכן</b><div class="two"><button class="pill" data-act="sum" data-k="${k}">לסיכום</button><button class="pill" data-act="hide" data-id="s${k}">הסתרה</button></div></div>`;
+}
+/* השבוע הקודם לפי שבועות התקציב, מול הממוצע של עד שמונת השבועות שלפניו */
+function weekCard(c){
+  const w=c.weeks[Math.floor((c.passed-1)/7)-1];
+  if(!w||!w.a||hidden().includes('w'+w.f))return '';
+  const reg=S.ex.filter(x=>!x.isOneOff),first=reg.reduce((m,x)=>x.date<m?x.date:m,w.f),lim=addDays(w.f,-56),from=first>lim?first:lim,n=dayDiff(from,w.f);
+  const avg=n>=7?reg.filter(x=>x.date>=from&&x.date<w.f).reduce((s,x)=>s+net(x),0)/n*7:0,d=w.a-avg;
+  return `<div class="tip" id="week"><b>בשבוע שעבר: ${round(w.a)}</b><span class="mut">${avg?`${Math.abs(d)<1000?'כמעט כמו הממוצע השבועי':`${round(Math.abs(d))} ${d>0?'יותר':'פחות'} מהממוצע השבועי`}. `:''}${c.remain<0?`החריגה עד עכשיו: ${round(-c.remain)}.`:`נשארו ${round(c.remain)} עד ${dShort.format(utc(c.end))}.`}</span>
+    <div class="two"><button class="pill" data-act="hide" data-id="w${w.f}">הבנתי</button></div></div>`;
+}
+function showSummary(k){
+  const c=calc(k),p=calc(addMonths(k,-1)),has=p.rows.length>0,cap=c.flex+c.fixed,left=cap-c.total,d=c.total-p.total;
+  const row=(t,v,sub='')=>`<div class="row"><span class="t">${t}${sub?`<br><span class="mut sm">${sub}</span>`:''}</span><b>${v}</b></div>`;
+  const dir=x=>x>0?'יותר':'פחות',per=(l,n)=>(l.cats.find(x=>x.c===n)||{a:0}).a;
+  const ch=has?CATS.map((n,i)=>({n,a:per(c,i),d:per(c,i)-per(p,i)})).filter(x=>Math.abs(x.d)>=2000).sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)).slice(0,3):[];
+  const big=c.rows.reduce((m,r)=>!m||r.a>m.a?r:m,null);
+  sheet.innerHTML=`<div class="sh" style="padding-bottom:calc(var(--sb) + 20px)"><div class="head"><h2 id="sht" style="margin:0">סיכום החודש</h2><button type="button" class="x" data-act="close" aria-label="סגירה">${icon('x')}</button></div>
+    <span class="mut">${cName(k)}</span><div class="hero" style="margin-top:14px"><strong class="big">${round(c.total)}</strong>
+    <span class="pace ${left<0?'bad':''}" style="margin-top:4px">${icon(left<0?'warn':'ok')}<span>${round(Math.abs(left))} ${left<0?'מעל':'מתחת'} ל${c.goal&&cap===c.goal?'יעד':'תקציב'} של ${round(cap)}</span></span></div>
+    <div class="group" style="margin-top:20px;background:var(--s2)">${row('הוצאות קבועות',money(c.fixed))}${row('הוצאות שוטפות',money(c.regular),`ממוצע שבועי ${round(c.avg)}`)}${c.oneoff?row('חד-פעמיות',money(c.oneoff)):''}${big?row('ההוצאה הגדולה ביותר',money(big.a),esc(big.x.merchant||CATS[big.x.cat])):''}</div>
+    ${has?`<h2>לעומת החודש שלפני</h2><p>${Math.abs(d)<100?'אותו סכום כמעט בדיוק.':`${round(Math.abs(d))} ${dir(d)} בסך הכול.`}</p>${ch.length?`<div class="group" style="margin-top:10px;background:var(--s2)">${ch.map(x=>row(x.n,`${round(Math.abs(x.d))} ${dir(x.d)}`,`החודש ${round(x.a)}`)).join('')}</div>`:''}`:'<p class="note">בחודש הבא תופיע כאן גם השוואה.</p>'}</div>`;
+  onSave=()=>sheet.close();sheet.showModal();sheet.scrollTop=0;
+}
+/* חיוב אחד בחודש, אצל אותו עסק ובאותו סכום, חודשיים ברצף. שניים באותו חודש אינם מנוי */
+function recurring(){
+  const now=cycleOf(today()),g=new Map(),hid=hidden(),out=[];
+  for(const x of S.ex){const m=plain(x.merchant);if(!m||x.isOneOff)continue;const k=cycleOf(x.date);if(cDiff(k,now)>4)continue;
+    if(!g.has(m))g.set(m,{});const o=g.get(m);(o[k]=o[k]||[]).push(x)}
+  for(const[m,o]of g){
+    const L=Object.keys(o).filter(k=>k<=now).sort().pop();if(!L||cDiff(L,now)>1)continue;
+    const one=n=>{const l=o[addMonths(L,-n)];return l&&l.length===1?net(l[0]):0},a=one(0),b=one(1),c=one(2);
+    if(!a||!b||S.items.some(i=>!i.end&&plain(i.name)===m))continue;
+    const x=o[L][0];
+    if(a===b)out.push({id:'r'+m,type:'same',x,a,L});
+    else if(b===c&&a>b)out.push({id:`p${m}:${a}`,type:'up',x,a,b,L});
+  }
+  return out.filter(t=>!hid.includes(t.id));
+}
+const tips=n=>recurring().slice(0,n).map(t=>`<div class="tip"><b>${t.type==='same'?`${esc(t.x.merchant)} נראה כמו חיוב קבוע`:`${esc(t.x.merchant)} התייקר`}</b>
+  <span class="mut">${t.type==='same'?`${money(t.a)}, חודשיים ברצף.`:`מ-${money(t.b)} ל-${money(t.a)} בחודש.`}</span>
+  <div class="two"><button class="pill" data-act="tofix" data-id="${t.x.id}">העברה לקבועות</button><button class="pill" data-act="hide" data-id="${esc(t.id)}">הסתרה</button></div></div>`).join('');
+/* החיוב האחרון כבר רשום כהוצאה, לכן הקבועה מתחילה מהחודש שאחריו */
+function toFixed(x){
+  const rec={id:uid(),kind:'f',name:x.merchant,start:addMonths(cycleOf(x.date),1),end:'',amounts:[[addMonths(cycleOf(x.date),1),net(x)/100]],paused:[],u:0};
+  put('items',rec);toast(`נוסף לקבועות מ-${dShort.format(utc(cStart(rec.start)))}`,()=>{const cur=S.items.find(i=>i.id===rec.id);cur&&drop('items',cur)});
 }
 function drawExpenses(c){
   const rows=c.rows.filter(r=>filter===null||r.x.cat===filter),sum=rows.reduce((s,r)=>s+r.a,0);
   /* תשלומי המשך של רכישה מחודש קודם מוצגים בקבוצה נפרדת */
   const cont=rows.filter(r=>r.i>0),days=new Map();
   rows.filter(r=>r.i===0).sort((a,b)=>a.x.date<b.x.date?1:a.x.date>b.x.date?-1:b.x.id<a.x.id?-1:1).forEach(r=>days.has(r.x.date)?days.get(r.x.date).push(r):days.set(r.x.date,[r]));
-  const li=r=>{const x=r.x,ref=ag(x.amount)-net(x),tags=[];
+  const li=(r,full)=>{const x=r.x,ref=ag(x.amount)-net(x),tags=[];
+    if(full)tags.push(dDay.format(utc(x.date)));
     if(x.merchant)tags.push(CATS[x.cat]);
     if(r.n>1)tags.push(`תשלום ${r.i+1} מתוך ${r.n}`);else if(x.isOneOff)tags.push('חד-פעמי');
     if(ref)tags.push(`${money(ag(x.amount))} פחות ${money(ref)} בביט`);
+    if(x.wait)tags.push(`מחכה ל-${money(ag(x.wait))} בביט`);
     return `<button class="row" data-act="edit" data-id="${x.id}"><span class="ic">${icon('c'+x.cat)}</span><span class="t"><b>${esc(x.merchant||CATS[x.cat])}</b><span>${tags.join(' · ')}</span></span><span class="a">${money(r.a)}</span></button>`};
-  const grp=(t,l)=>`<div class="day"><span>${t}</span>${money(l.reduce((s,r)=>s+r.a,0))}</div><div class="group">${l.map(li).join('')}</div>`;
+  const grp=(t,l,full)=>`<div class="day"><span>${t}</span>${money(l.reduce((s,r)=>s+r.a,0))}</div><div class="group">${l.map(r=>li(r,full)).join('')}</div>`;
   const t=today(),nm=d=>d===t?'היום':d===addDays(t,-1)?'אתמול':dLong.format(utc(d));
-  $('#p1').innerHTML=`<div class="head"><h1>הוצאות</h1><b>${money(sum)}</b></div>${cycNav()}
+  if(query!==null){
+    if(!$('#q')){$('#p1').innerHTML=`<div class="head"><h1>חיפוש</h1><button class="x2" data-act="unsearch" aria-label="סגירת החיפוש">${icon('x')}</button></div><input class="inp" id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="שם עסק או קטגוריה" aria-label="חיפוש בכל החודשים" style="margin-top:10px"><div id="qres"></div>`;
+      $('#q').value=query;$('#q').oninput=e=>{query=e.target.value;drawExpenses(c)};$('#q').onkeydown=e=>{if(e.key==='Enter')e.target.blur()}}
+    const q=plain(query),hit=q?S.ex.filter(x=>plain(x.merchant).includes(q)||plain(CATS[x.cat]).includes(q)).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:byId(b,a)):[],by=new Map();
+    hit.slice(0,200).forEach(x=>{const k=cycleOf(x.date),m=by.get(k)||[];m.push({x,i:0,n:1,a:net(x)});by.set(k,m)});
+    $('#qres').innerHTML=!q?'<p class="note">החיפוש עובר על כל החודשים.</p>':hit.length?`<div class="hero" style="margin-top:18px" role="status"><strong style="font-size:32px">${money(hit.reduce((s,x)=>s+net(x),0))}</strong><br><span class="mut">${hit.length===1?'הוצאה אחת':`${hit.length} הוצאות`}</span></div>${[...by].map(([k,l])=>grp(cName(k),l,1)).join('')}${hit.length>200?'<p class="note">מוצגות 200 האחרונות.</p>':''}`:'<div class="empty"><b>לא נמצאו הוצאות</b></div>';
+    return;
+  }
+  const wait=S.ex.filter(x=>x.wait>0).sort((a,b)=>a.date<b.date?-1:1);
+  const owed=wait.length&&filter===null&&c.k===cycleOf(t)?`<div class="day"><span>מחכה להחזר בביט</span>${money(wait.reduce((s,x)=>s+ag(x.wait),0))}</div><div class="group">${wait.map(x=>`<div class="row"><button class="main" data-act="edit" data-id="${x.id}"><b>${esc(x.merchant||CATS[x.cat])}</b><span>${money(ag(x.wait))} · ${dShort.format(utc(x.date))}</span></button><button class="pill" data-act="paid" data-id="${x.id}" aria-label="הביט של ${esc(x.merchant||CATS[x.cat])} חזר">חזר</button></div>`).join('')}</div>`:'';
+  $('#p1').innerHTML=`<div class="head"><h1>הוצאות</h1><span style="display:flex;align-items:center;gap:6px"><b>${money(sum)}</b><button class="x2" data-act="search" aria-label="חיפוש">${icon('find')}</button></span></div>${cycNav()}${owed}
   ${filter===null?'':`<button class="pill" style="margin-top:12px" data-act="clear" aria-label="ביטול הסינון לפי ${CATS[filter]}">${CATS[filter]}${icon('x')}</button>`}
   ${rows.length?[...days].map(([d,l])=>grp(nm(d),l)).join('')+(cont.length?grp('תשלומים מחודשים קודמים',cont):''):
     `<div class="empty"><b>אין הוצאות ${filter===null?'בחודש הזה':'בקטגוריה הזאת'}</b>הכפתור למטה מוסיף הוצאה חדשה.</div>`}`;
@@ -466,12 +569,14 @@ function drawFixed(c){
       <button class="switch" role="switch" id="sw-${x.id}" aria-checked="${on}" aria-label="${esc(x.name)}, פעיל בחודש הזה" data-act="pause" data-id="${x.id}"></button></div>`}).join('')}
       <button class="add" data-act="additem" data-k="${kind}">${icon('plus')}${add}</button>
       <div class="row tot"><b class="t">סה"כ</b><b>${money(kind==='f'?c.fixed:c.invest)}</b></div></div>`};
-  $('#p2').innerHTML=`<div class="head"><h1>קבועות והשקעות</h1></div>${cycNav()}
+  $('#p2').innerHTML=`<div class="head"><h1>קבועות והשקעות</h1></div>${cycNav()}${cyc===cycleOf(today())?tips(9):''}
     ${sec('f','הוצאות קבועות','הוצאה קבועה')}${sec('i','השקעות','השקעה')}
     <p class="note">המתג משהה סעיף רק בחודש שמוצג למעלה. נשאר לתקציב השוטף: ${money(c.flex)}</p>`;
 }
 function drawSettings(){
   const inc=$('#income');if(document.activeElement!==inc)inc.value=at(S.income.amounts,cycleOf(today()))||'';
+  $('#names').innerHTML=S.rules.length?`<h2>שמות שנזכרו מהסריקה</h2><div class="group">${[...S.rules].sort(byId).map(q=>`<div class="row"><span class="t"><b>${esc(q.name)}</b><span>${CATS[q.cat]} · במקום ${esc(q.from)}</span></span><button class="x2" data-act="forget" data-id="${q.id}" aria-label="לשכוח את ${esc(q.name)}">${icon('x')}</button></div>`).join('')}</div>`:'';
+  const gl=$('#goal');if(document.activeElement!==gl)gl.value=at(S.goal.amounts,cycleOf(today()))||'';
   $('#incnote').textContent=`השינוי חל מ-${dShort.format(utc(cStart(cycleOf(today()))))} והלאה. חודשים קודמים לא משתנים.`;
   $('#pinnote').textContent=(getPin()==='1234'?'הקוד עכשיו הוא 1234, כדאי להחליף. ':'')+'הקוד מסתיר את המסך, אבל לא מצפין את הנתונים במכשיר.';
   $('#faceon').setAttribute('aria-checked',!!ls.get(K.face));$('#faceon').disabled=!faceOk&&!ls.get(K.face);
@@ -497,13 +602,13 @@ const sy={st:cfg?'busy':'off',msg:'',foreign:null,sure:false,ok:null},HELP={
   html:'הכתובת לא החזירה תשובה תקינה. כדאי לבדוק שהיא מסתיימת ב-/exec ושהגישה מוגדרת ל-Anyone.',
   full:'המקום בגיליון נגמר, ולכן הנתונים החדשים שמורים רק במכשיר הזה. צריך להרחיב את האחסון בגיליון.'};
 const fail=c=>Object.assign(new Error(c),{code:c});
-async function call(body,base){
-  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),30000);let txt;
+async function call(body,ms=30000){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms);let txt;
   try{
     const u=new URL(cfg.url);
     if(!body){u.searchParams.set('token',cfg.token);u.searchParams.set('_',Date.now())}
     /* text/plain מונע בקשת OPTIONS, ש-Apps Script לא יודע לענות עליה */
-    const r=await fetch(u,{signal:ctl.signal,cache:'no-store',redirect:'follow',...(body&&{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:cfg.token,data:body,...(base!==undefined&&{base})})})});
+    const r=await fetch(u,{signal:ctl.signal,cache:'no-store',redirect:'follow',...(body&&{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:cfg.token,...body})})});
     txt=await r.text();
   }catch{throw fail('net')}finally{clearTimeout(t)}
   let j;try{j=JSON.parse(txt)}catch{throw fail('html')}
@@ -524,7 +629,7 @@ async function sync(){
       const j=await call();
       if(!('data'in j))throw fail('html');
       const d=j.data,empty=d===null||(typeof d==='object'&&!Object.keys(d).length);
-      ls.set(K.limit,j.limit||CELL_LIMIT);
+      ls.set(K.limit,j.limit||CELL_LIMIT);ls.set(K.scan,j.scan?1:'');
       let seen='';
       if(!empty){
         const raw=JSON.stringify(d);let r=null;
@@ -535,7 +640,7 @@ async function sync(){
       if(out!==seen){
         if(out.length>cap()*.98)throw fail('full');
         /* אם מכשיר אחר שמר בין הקריאה לכתיבה, קוראים וממזגים שוב */
-        try{await call(JSON.parse(out),j.rev)}catch(e){if(e.code==='conflict'&&++tries<4){again=true;continue}throw e}
+        try{await call({data:JSON.parse(out),...(j.rev!==undefined&&{base:j.rev})})}catch(e){if(e.code==='conflict'&&++tries<4){again=true;continue}throw e}
       }
       sy.ok=null;
       if(wire(S)!==out)again=true;
@@ -545,6 +650,83 @@ async function sync(){
     if(e.code==='foreign')setSync('stop','בגיליון כבר יש נתונים במבנה שהאפליקציה לא מזהה. הם לא נמחקו ולא השתנו, והסנכרון נעצר עד שתתקבל החלטה.',e.raw);
     else{setSync(e.code==='full'?'stop':'err',HELP[e.code]||'הגיליון החזיר שגיאה: '+(e.detail||e.message));if(e.code==='net')retry=setTimeout(sync,60000)}
   }finally{busy=false;if(again){again=false;queueSync()}}
+}
+
+/* ---------- סריקת צילומי מסך ----------
+   הסקריפט שבגיליון פונה ל-Gemini, והמפתח נשאר שם. שום דבר לא נשמר לפני אישור. */
+let draft=[],scanning=false,scanErr='';
+try{draft=JSON.parse(ls.get(K.draft))||[]}catch{}
+const keepDraft=()=>{draft.length?ls.set(K.draft,JSON.stringify(draft)):ls.del(K.draft);drawScan()};
+const SCAN_ERR={'Gemini key':'המפתח של Gemini לא תקין. צריך לבדוק את GEMINI_KEY בסקריפט.','Gemini quota':'נגמרה המכסה של Gemini כרגע. אפשר לנסות שוב מאוחר יותר.','Gemini unavailable':'Gemini לא זמין כרגע. אפשר לנסות שוב בעוד כמה דקות.','Too many':'יש יותר מדי עסקאות בפעם אחת. כדאי לסרוק פחות תמונות.'};
+const plain=t=>t.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+/* למה כדאי לבדוק את השורה לפני הייבוא. סכום כמעט זהה לקבועה, או הוצאה דומה שכבר רשומה */
+function doubt(d){
+  const x=d.x,a=ag(x.amount),k=cycleOf(x.date),m=plain(x.merchant);
+  if(d.cur&&d.cur!=='ILS')return `הסכום ב-${esc(d.cur)}, צריך לתקן לשקלים`;
+  const e=S.ex.find(e=>ag(e.amount)===a&&Math.abs(dayDiff(e.date,x.date))<=3);
+  if(e)return `אולי כבר רשום: ${esc(e.merchant||CATS[e.cat])}, ${dShort.format(utc(e.date))}`;
+  const t=draft.find(o=>o!==d&&o.img<d.img&&ag(o.x.amount)===a&&o.x.date===x.date&&plain(o.x.merchant)===m);
+  if(t)return 'מופיע גם בתמונה אחרת';
+  const f=S.items.find(i=>alive(i,k)&&(ag(at(i.amounts,k))===a||plain(i.name).length>2&&m.includes(plain(i.name))));
+  if(f){const v=ag(at(f.amounts,k));return v===a?`אולי כבר בקבועות: ${esc(f.name)}`:`אולי כבר בקבועות: ${esc(f.name)}, שם רשום ${money(v)}`}
+  if(d.noDate)return 'התאריך לא זוהה';
+  return x.date>today()?'התאריך עתידי':'';
+}
+function drawScan(){
+  const on=draft.filter(d=>d.on),sum=on.reduce((s,d)=>s+net(d.x),0);let h;
+  const err=scanErr?`<div class="alert" role="alert">${esc(scanErr)}</div>`:'';
+  if(scanning)h=`<div class="empty" style="padding-top:90px" role="status"><b>קורא את העסקאות</b>זה לוקח בדרך כלל פחות מדקה. כדאי להשאיר את האפליקציה פתוחה.</div>`;
+  else if(draft.length)h=`<p class="mut" style="margin-top:6px">לחיצה על שורה פותחת אותה לתיקון או להוספת ביט.</p>${err}<div class="group" style="margin-top:16px">${draft.map((d,i)=>{const w=doubt(d),x=d.x,ref=ag(x.amount)-net(x);return `<div class="row ${d.on?'':'off'}">
+      <button class="ck" role="checkbox" id="ck${i}" aria-checked="${d.on}" aria-label="${esc(x.merchant)}, להוסיף" data-act="ck" data-n="${i}">${icon('v')}</button>
+      <button class="main" data-act="dedit" data-n="${i}"><b>${esc(x.merchant||CATS[x.cat])}</b><span>${dShort.format(utc(x.date))} · ${CATS[x.cat]}${x.isOneOff?' · חד-פעמי':''}${ref?` · פחות ${money(ref)} בביט`:''}</span>${w?`<span class="warn" style="display:block">${w}</span>`:''}</button>
+      <span class="a">${money(net(x))}</span></div>`}).join('')}</div>
+    <div class="save up"><button class="btn" data-act="dsave" ${on.length?'':'disabled'}>${on.length===1?'הוספת הוצאה אחת':`הוספת ${on.length} הוצאות`} · ${money(sum)}</button></div>
+    <button class="btn d" data-act="dclear">מחיקת הרשימה</button>`;
+  else if(cfg&&ls.get(K.scan))h=`<div class="empty" style="padding-top:70px"><b>מצילום מסך להוצאות</b>אפשר לבחור עד 6 צילומים של פירוט האשראי, או קבלות. שום דבר לא נשמר לפני אישור.</div>
+    <button class="btn" data-act="pick">בחירת צילומים</button>${err}<p class="note">הצילומים נשלחים ל-Gemini של גוגל לקריאה, ולא נשמרים באפליקציה או בגיליון.</p>`;
+  else h=`<div class="empty" style="padding-top:90px"><b>הסריקה עוד לא מחוברת</b>${cfg?'צריך לעדכן את הסקריפט בגיליון ולהוסיף לו מפתח של Gemini.':'קודם מחברים את הגיליון בהגדרות.'}<div style="margin-top:20px"><button class="pill" data-act="${cfg?'new':'go'}" data-n="4">${cfg?'הוספה ידנית':'מעבר להגדרות'}</button></div></div>`;
+  $('#p3').innerHTML=`<div class="head"><h1>סריקת אשראי</h1></div>${h}`;
+}
+/* מקטין את התמונה ומסיר ממנה מיקום ופרטים נסתרים. הטקסט נשאר קריא */
+async function shrink(file){
+  const u=URL.createObjectURL(file),im=new Image();
+  try{im.src=u;await im.decode();
+    const w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,1400/Math.min(w,h),Math.sqrt(5e6/(w*h))),c=document.createElement('canvas');
+    c.width=Math.round(w*k);c.height=Math.round(h*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+    return c.toDataURL('image/jpeg',.85).split(',')[1];
+  }finally{URL.revokeObjectURL(u)}
+}
+/* אותו שם מקורי מקבל אותו מזהה בכל מכשיר, כדי שהמיזוג לא ייצור כפילויות */
+function ruleId(t){let a=0xdeadbeef,b=0x41c6ce57;for(const ch of t){const c=ch.codePointAt(0);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}return 'n'+(a>>>0).toString(36)+(b>>>0).toString(36)}
+function remember(raw,name,cat){const from=plain(raw);if(from)put('rules',{id:ruleId(from),from,name,cat,u:(S.rules.find(q=>q.from===from)||{u:0}).u})}
+async function scanFiles(files){
+  if(!files.length||scanning)return;
+  scanErr=files.length>6?'אפשר עד 6 צילומים בפעם אחת.':'';if(scanErr)return drawScan();
+  scanning=true;drawScan();
+  try{
+    let images;try{images=await Promise.all([...files].map(shrink))}catch{throw {t:'אחת התמונות לא נפתחה. כדאי לנסות צילום מסך רגיל.'}}
+    /* חשוב: הסקריפט המקורי היה מוחק את הנתונים בבקשה כזאת, ולכן קודם מוודאים שהסקריפט מכיר סריקה */
+    const g=await call();ls.set(K.scan,g.scan?1:'');if(!g.scan)throw {t:'הסקריפט בגיליון לא מחובר ל-Gemini.'};
+    const j=await call({action:'scan',images,today:today()},120000);
+    if(!Array.isArray(j.items))throw fail('html');
+    let credits=0;const got=[];
+    for(const o of j.items){
+      if(!o||typeof o!=='object')continue;const amount=Math.abs(ag(Number(o.amount))/100);if(!(amount>0)||amount>1e6)continue;
+      if(o.credit||o.amount<0){credits++;continue}
+      const raw=String(o.merchant||'').trim().slice(0,60),rule=S.rules.find(q=>q.from===plain(raw)),merchant=rule?rule.name:raw,ok=validDate(String(o.date)),old=S.ex.filter(e=>merchant&&plain(e.merchant)===plain(merchant)).sort((a,b)=>b.u-a.u)[0],c=CATS.indexOf(o.category);
+      got.push({x:{id:uid()+got.length,date:ok?o.date:today(),merchant,amount,cat:rule?rule.cat:old?old.cat:c<0?6:c,refunds:[],isOneOff:o.isOneOff===true,inst:1,wait:0,u:0},raw,cur:String(o.currency||'ILS').toUpperCase().slice(0,3),img:Number(o.image)||0,noDate:!ok,on:true});
+    }
+    draft=got;draft.forEach(d=>d.on=!doubt(d));
+    scanErr=!got.length?'לא זוהו עסקאות בצילום. כדאי לנסות צילום ברור יותר.':credits?(credits===1?'זוהה גם זיכוי אחד, והוא לא ברשימה.':`זוהו גם ${credits} זיכויים, והם לא ברשימה.`):'';
+  }catch(e){scanErr=e.t||(e.code==='srv'?SCAN_ERR[e.detail]||'הסריקה לא הצליחה. אפשר לנסות שוב.':e.code==='net'?'אין חיבור לגיליון כרגע. אפשר לנסות שוב כשיש אינטרנט.':HELP[e.code]||'הסריקה לא הצליחה. אפשר לנסות שוב.')}
+  scanning=false;keepDraft();
+}
+$('#shots').onchange=e=>{const f=[...e.target.files];e.target.value='';scanFiles(f)};
+function saveDraft(){
+  const recs=draft.filter(d=>d.on).map(d=>touch({...d.x}));if(!recs.length)return;
+  const left=draft.length-recs.length,ids=new Set(recs.map(r=>r.id));draft=[];scanErr='';keepDraft();
+  S.ex=S.ex.filter(x=>!ids.has(x.id)).concat(recs);cyc=cycleOf(recs.map(r=>r.date).sort().pop());filter=null;commit();go(1);
+  toast(recs.length===1?'נוספה הוצאה אחת':`נוספו ${recs.length} הוצאות`,()=>{const t=Date.now();S.ex=S.ex.filter(x=>!ids.has(x.id));recs.forEach(r=>S.del[r.id]=Math.max(t,r.u+1));commit()});
 }
 
 /* ---------- חלונית תחתונה ---------- */
@@ -557,31 +739,44 @@ const shErr=(t,el)=>{$('#sherr').textContent=t;el&&el.focus()};
 sheet.addEventListener('submit',e=>{e.preventDefault();onSave()});
 sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()});
 
-function editExpense(x){
-  const isNew=!x,d={cat:x?x.cat:null,ref:x?[...x.refunds]:[],one:x?x.isOneOff:false,inst:x?x.inst:1,auto:isNew};
+/* העסקים שחוזרים הכי הרבה בארבעת החודשים האחרונים */
+function regulars(){
+  const from=addDays(today(),-120),g=new Map();
+  for(const x of S.ex){const m=plain(x.merchant);if(!m||x.date<from)continue;const o=g.get(m)||{n:0,x};o.n++;if(x.date>=o.x.date)o.x=x;g.set(m,o)}
+  return [...g.values()].filter(o=>o.n>1).sort((a,b)=>b.n-a.n||(a.x.date<b.x.date?1:-1)).slice(0,5).map(o=>o.x);
+}
+function editExpense(x,di){
+  const isNew=!x,inDraft=di!==undefined,d={cat:x?x.cat:null,ref:x?[...x.refunds]:[],one:x?x.isOneOff:false,rem:true,inst:x?x.inst:1,auto:isNew};
   const def=cyc===cycleOf(today())?today():cStart(cyc);
   openSheet(isNew?'הוצאה חדשה':'עריכת הוצאה',`
     <label class="amt"><input id="xa" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="סכום" value="${x?x.amount:''}"><span class="mut" aria-hidden="true">₪</span></label>
     <p class="mut" id="xnet" style="text-align:center;min-height:24px;margin-top:6px" aria-live="polite"></p>
     <label class="f"><span>שם העסק</span><input class="inp" id="xm" maxlength="60" autocomplete="off" enterkeyhint="done" value="${x?esc(x.merchant):''}"></label>
+    ${isNew?`<div class="chips" id="xreg" style="margin-top:8px">${regulars().map((e,i)=>`<button type="button" class="chip" data-g="${i}">${esc(e.merchant)}</button>`).join('')}</div>`:''}
+    ${inDraft?`<div class="line" id="xrem" hidden><span id="rl">לזכור את השם והקטגוריה לסריקות הבאות</span><button type="button" class="switch" role="switch" id="xrb" aria-labelledby="rl"></button></div>`:''}
     <div class="f"><span class="lab" id="cl">קטגוריה</span><div class="chips" role="radiogroup" aria-labelledby="cl">${CATS.map((n,i)=>`<button type="button" class="chip" role="radio" data-c="${i}">${icon('c'+i)}${n}</button>`).join('')}</div></div>
     ${isNew?`<button type="button" class="more" id="xmore">${icon('plus')}תאריך, החזר ביט או חד-פעמית</button>`:''}<div id="xdet" ${isNew?'hidden':''}>
     <label class="f"><span>תאריך</span><input class="inp" type="date" id="xd" value="${x?x.date:def}"></label>
     <div class="f"><label class="lab" for="xr">החזר בביט</label><div style="display:flex;gap:8px"><input class="inp" id="xr" inputmode="decimal" autocomplete="off" placeholder="סכום ההחזר"><button type="button" class="pill" id="xradd" style="border-radius:14px;min-height:50px">הוספה</button></div><div class="chips" id="xrl" style="margin-top:8px"></div></div>
+    <label class="f"><span>ביט שעוד לא חזר</span><input class="inp" id="xw" inputmode="decimal" autocomplete="off" placeholder="כמה אמורים להחזיר" value="${x&&x.wait?x.wait:''}"></label>
     <div class="line"><span id="ol"><b style="font-weight:550">הוצאה חד-פעמית</b><br><span class="mut sm">לא נכנסת לממוצע השבועי</span></span><button type="button" class="switch" role="switch" id="xo" aria-labelledby="ol"></button></div>
     <div class="line" id="xi"><span>תשלומים</span><span class="step"><button type="button" data-s="-1" aria-label="פחות תשלומים">${icon('minus')}</button><output id="xn"></output><button type="button" data-s="1" aria-label="יותר תשלומים">${icon('plus')}</button></span></div></div>`,
   ()=>{
     const amount=parseMoney($('#xa').value),date=$('#xd').value;
     if(!(amount>0))return shErr('חסר סכום תקין.',$('#xa'));
     if($('#xr').value.trim()&&!addRef())return;
-    if(d.ref.reduce((s,r)=>s+ag(r),0)>ag(amount))return shErr('ההחזר גדול מסכום ההוצאה.',$('#xr'));
+    const wt=$('#xw').value.trim(),wait=wt?parseMoney(wt):0;if(!(wait>=0))return shErr('סכום הביט שעוד לא חזר לא תקין.',$('#xw'));
+    if(d.ref.reduce((s,r)=>s+ag(r),0)+ag(wait)>ag(amount))return shErr('ההחזר גדול מסכום ההוצאה.',$(wait?'#xw':'#xr'));
     if(d.cat===null)return shErr('צריך לבחור קטגוריה.');
     if(!validDate(date))return shErr('חסר תאריך.',$('#xd'));
-    const rec={id:x?x.id:uid(),date,merchant:$('#xm').value.trim(),amount,cat:d.cat,refunds:d.ref,isOneOff:d.one,inst:d.one?d.inst:1,u:x?x.u:0};
+    const rec={id:x?x.id:uid(),date,merchant:$('#xm').value.trim(),amount,cat:d.cat,refunds:d.ref,isOneOff:d.one,inst:d.one?d.inst:1,wait,u:x?x.u:0};
+    if(inDraft&&!$('#xrem').hidden&&d.rem)remember(draft[di].raw,rec.merchant,rec.cat);
+    if(inDraft){sheet.close();Object.assign(draft[di],{x:rec,cur:'ILS',noDate:false,on:true});return keepDraft()}
     sheet.close();if(filter!==null&&filter!==rec.cat)filter=null;cyc=cycleOf(date);put('ex',rec);isNew?toast('ההוצאה נוספה',()=>{const cur=S.ex.find(e=>e.id===rec.id);cur&&drop('ex',cur)}):toast('השינוי נשמר');
   },()=>{
     const draw=()=>{
       sheet.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-checked',+b.dataset.c===d.cat));
+      if(inDraft){const nm=$('#xm').value.trim();$('#xrem').hidden=!nm||!draft[di].raw||nm===draft[di].raw;$('#xrb').setAttribute('aria-checked',d.rem)}
       $('#xo').setAttribute('aria-checked',d.one);$('#xi').hidden=!d.one;$('#xn').textContent=d.inst;
       $('#xrl').innerHTML=d.ref.map((r,i)=>`<button type="button" class="chip" data-r="${i}" aria-label="הסרת החזר של ${r} ₪">${money(ag(r))}${icon('x')}</button>`).join('');
       const a=parseMoney($('#xa').value),pend=parseMoney($('#xr').value),sum=d.ref.reduce((s,r)=>s+ag(r),0)+(pend>0?ag(pend):0),n=ag(a)-sum,bits=[];
@@ -595,12 +790,16 @@ function editExpense(x){
     $('#xr').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addRef()}};
     $('#xa').oninput=$('#xr').oninput=draw;
     $('#xo').onclick=()=>{d.one=!d.one;draw()};
-    $('#xm').oninput=()=>{if(!d.auto)return;const q=$('#xm').value.trim(),m=q&&S.ex.filter(e=>e.merchant===q).sort((a,b)=>b.u-a.u)[0];d.cat=m?m.cat:null;draw()};
+    if(inDraft)$('#xrb').onclick=()=>{d.rem=!d.rem;draw()};
+    const reg=isNew?regulars():[];
+    $('#xm').oninput=()=>{if(!d.auto){draw();return}const q=$('#xm').value.trim(),m=q&&S.ex.filter(e=>e.merchant===q).sort((a,b)=>b.u-a.u)[0];d.cat=m?m.cat:null;draw()};
     sheet.firstChild.onclick=e=>{const b=e.target.closest('button');if(!b)return;
-      if(b.dataset.c){d.cat=+b.dataset.c;d.auto=false;$('#sherr').textContent='';draw()}
+      if(b.dataset.g){const e=reg[+b.dataset.g];$('#xm').value=e.merchant;d.cat=e.cat;d.auto=true;$('#sherr').textContent='';draw()}
+      else if(b.dataset.c){d.cat=+b.dataset.c;d.auto=false;$('#sherr').textContent='';draw()}
       else if(b.dataset.r){d.ref.splice(+b.dataset.r,1);draw()}
       else if(b.dataset.s){d.inst=Math.min(36,Math.max(1,d.inst+ +b.dataset.s));draw()}};
-    if(x){$('#shx').innerHTML='<button type="button" class="btn d">מחיקת ההוצאה</button>';
+    if(inDraft){$('#shx').innerHTML='<button type="button" class="btn d">הסרה מהרשימה</button>';$('#shx').firstChild.onclick=()=>{sheet.close();draft.splice(di,1);keepDraft()}}
+    else if(x){$('#shx').innerHTML='<button type="button" class="btn d">מחיקת ההוצאה</button>';
       $('#shx').firstChild.onclick=()=>{const cur=S.ex.find(e=>e.id===x.id);sheet.close();if(cur){drop('ex',cur);toast('ההוצאה נמחקה',()=>put('ex',{...cur}))}}}
     draw();if(isNew)$('#xa').focus();
   });
@@ -666,8 +865,15 @@ const ACT={
   pause:b=>{const x=S.items.find(e=>e.id===b.dataset.id);if(x)put('items',{...x,paused:x.paused.includes(cyc)?x.paused.filter(k=>k!==cyc):[...x.paused,cyc]})},
   cyc:b=>{const n=addMonths(cyc,+b.dataset.n),d=cDiff(cycleOf(today()),n);if(d>=-60&&d<=36){cyc=n;render()}},
   cyc0:()=>{cyc=cycleOf(today());render()},
-  cat:b=>{filter=+b.dataset.n;render();pages[1].scrollTop=0;go(1)},clear:()=>{filter=null;render()},
+  cat:b=>{query=null;filter=+b.dataset.n;render();pages[1].scrollTop=0;go(1)},clear:()=>{filter=null;render()},
   close:()=>sheet.close(),sync:()=>sync(),
+  search:()=>{query='';render();$('#q').focus()},unsearch:()=>{query=null;render()},
+  paid:b=>{const x=S.ex.find(e=>e.id===b.dataset.id);if(!x)return;put('ex',{...x,refunds:[...x.refunds,x.wait],wait:0});toast('ההחזר נרשם',()=>{const c=S.ex.find(e=>e.id===x.id);c&&put('ex',{...c,refunds:x.refunds,wait:x.wait})})},
+  forget:b=>{const q=S.rules.find(e=>e.id===b.dataset.id);if(q){drop('rules',q);toast('השם נשכח',()=>put('rules',{...q}))}},
+  sum:b=>showSummary(b.dataset.k),hide:b=>hide(b.dataset.id),tofix:b=>{const x=S.ex.find(e=>e.id===b.dataset.id);x&&toFixed(x)},
+  pick:()=>$('#shots').click(),ck:b=>{const d=draft[+b.dataset.n];d.on=!d.on;keepDraft();const e=$('#ck'+b.dataset.n);e&&e.focus({preventScroll:true})},
+  dedit:b=>editExpense(draft[+b.dataset.n].x,+b.dataset.n),dsave:saveDraft,
+  dclear:()=>{const o=draft;draft=[];scanErr='';keepDraft();toast('הרשימה נמחקה',()=>{draft=o;keepDraft()})},
   face:()=>faceSet(),
   replace:()=>{if(!sy.sure){sy.sure=true;drawSettings()}else{sy.ok=sy.foreign;sync()}},
   dlforeign:()=>saveFile(sy.foreign,'sheet-copy'),
@@ -690,6 +896,9 @@ $('#fcfg').addEventListener('submit',e=>{e.preventDefault();
 $('#finc').addEventListener('submit',e=>{e.preventDefault();const v=parseMoney($('#income').value);
   $('#incerr').textContent=v>0?'':'חסר סכום תקין.';if(!(v>0))return;
   document.activeElement.blur();S.income=touch({...S.income,amounts:setFrom(S.income.amounts,cycleOf(today()),v)});commit();toast('ההכנסה עודכנה')});
+$('#fgoal').addEventListener('submit',e=>{e.preventDefault();const raw=$('#goal').value.trim(),v=raw?parseMoney(raw):0,k=cycleOf(today());
+  const m=raw&&!(v>0)?'חסר סכום תקין.':v&&ag(v)<=calc(k).fixed?'היעד צריך להיות גבוה מסך ההוצאות הקבועות.':'';$('#goalerr').textContent=m;if(m)return;
+  document.activeElement.blur();S.goal=touch({...S.goal,amounts:setFrom(S.goal.amounts,k,v)});commit();toast(v?'היעד עודכן':'היעד בוטל')});
 $('#fpin').addEventListener('submit',e=>{e.preventDefault();const v=$('#newpin').value;
   $('#pinerr').textContent=/^\d{4}$/.test(v)?'':'הקוד צריך להיות 4 ספרות.';if(!/^\d{4}$/.test(v))return;
   if(ls.set(K.pin,v)){$('#newpin').value='';document.activeElement.blur();drawSettings();toast('הקוד הוחלף')}});
